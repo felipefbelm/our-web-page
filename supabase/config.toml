@@ -1,0 +1,58 @@
+project_id = "ozkbpkobuihzfyxkqfup"
+
+[functions.send-auth-email]
+verify_jwt = false
+
+[functions.auth-generate-link]
+verify_jwt = false
+
+[functions.mercadopago-webhook]
+verify_jwt = false
+
+[functions.get-services]
+verify_jwt = false
+
+[functions.sms-metadata]
+verify_jwt = false
+
+[functions.update-exchange-rate]
+verify_jwt = false
+
+[functions.public-settings]
+verify_jwt = false
+
+[functions.cleanup-spam-data]
+verify_jwt = false
+
+[functions.telegram-auth]
+verify_jwt = false
+
+[functions.telegram-webhook]
+verify_jwt = false
+
+[functions.telegram-bot-commands]
+verify_jwt = false
+
+[functions.public-theme]
+verify_jwt = false
+
+[functions.send-recurring-telegram-broadcast]
+verify_jwt = false
+
+[functions.auto-cancel-expired]
+verify_jwt = false
+
+[functions.setup-telegram-webhook]
+verify_jwt = true
+
+[functions.get-bot-config]
+verify_jwt = false
+
+[functions.reseller-webhook]
+verify_jwt = false
+
+[functions.request-reseller-bot]
+verify_jwt = true
+
+[functions.admin-manage-reseller]
+verify_jwt = true

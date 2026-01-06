@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chip Fácil Bot - Ativação de SMS Online</title>
+    <meta name="description" content="Receba SMS de verificação para WhatsApp, Telegram, Instagram e mais. Números virtuais de diversos países com ativação instantânea." />
+    <meta name="author" content="Chip Fácil Bot" />
+    
+    <!-- Performance Optimization - Preconnect to critical origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://ozkbpkobuihzfyxkqfup.supabase.co" crossorigin />
+    <link rel="preconnect" href="https://telegram.org" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://ozkbpkobuihzfyxkqfup.supabase.co" />
+    <link rel="dns-prefetch" href="https://telegram.org" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0EA5E9" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ChipFácilBot" />
+    <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:title" content="Chip Fácil Bot - Ativação de SMS Online" />
+    <meta property="og:description" content="Receba SMS de verificação para WhatsApp, Telegram, Instagram e mais. Ativação instantânea." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ChipFacilBot" />
+    <meta name="twitter:image" content="/og-image.png" />
+    
+    <!-- Telegram Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17087189838"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17087189838');
+    </script>
+  </head>
+
+  <body>
+    <div id="root">
+      <!-- Inline skeleton for instant LCP -->
+      <div id="app-skeleton" style="min-height:100vh;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,sans-serif;">
+        <div style="text-align:center;max-width:600px;">
+          <h1 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin-bottom:16px;line-height:1.1;">
+            <span style="background:linear-gradient(90deg,#0EA5E9,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent;">Receba SMS</span>
+            <br>
+            <span style="color:#f1f5f9;">de Qualquer Serviço</span>
+          </h1>
+          <p style="color:#94a3b8;font-size:1.1rem;margin-bottom:24px;">Ative contas em WhatsApp, Telegram, Instagram e centenas de outros serviços.</p>
+          <div style="display:inline-block;padding:12px 32px;background:linear-gradient(90deg,#0EA5E9,#0284C7);border-radius:8px;color:white;font-weight:600;">Carregando...</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Remove skeleton when React mounts
+      window.__removeAppSkeleton = function() {
+        var skeleton = document.getElementById('app-skeleton');
+        if (skeleton) skeleton.remove();
+      };
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

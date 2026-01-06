@@ -1,0 +1,448 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 30% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 210 25% 14%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 210 25% 14%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 203 65% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 22%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 25% 18%;
+    --muted-foreground: 210 15% 75%;
+
+    --accent: 203 65% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 25%;
+    --input: 210 25% 20%;
+    --ring: 203 65% 48%;
+
+    --radius: 1rem;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(203 65% 55%) 0%, hsl(203 75% 65%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(210 20% 20%) 0%, hsl(210 25% 30%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(203 65% 55% / 0.15) 0%, hsl(203 65% 65% / 0.08) 100%);
+    
+    --shadow-glow: 0 0 60px hsl(203 65% 55% / 0.4);
+    --shadow-card: 0 8px 32px -8px hsl(203 65% 55% / 0.3);
+    
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 30% 5%;
+    --foreground: 210 20% 98%;
+
+    --card: 210 25% 10%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 210 25% 10%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 203 65% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 18%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 210 25% 15%;
+    --muted-foreground: 210 15% 78%;
+
+    --accent: 203 65% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 20%;
+    --input: 210 25% 20%;
+    --ring: 203 65% 55%;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(203 65% 55%) 0%, hsl(203 75% 65%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(210 20% 20%) 0%, hsl(210 25% 30%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(203 65% 55% / 0.15) 0%, hsl(203 65% 65% / 0.08) 100%);
+    
+    --shadow-glow: 0 0 60px hsl(203 65% 55% / 0.3);
+    --shadow-card: 0 8px 32px -8px hsl(203 65% 55% / 0.3);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground;
+}
+
+/* Telegram Mini App optimizations */
+.tg-viewport {
+  height: 100vh;
+  height: var(--tg-viewport-height, 100vh);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide elements that don't make sense in Telegram */
+.tg-hidden {
+  display: none !important;
+}
+
+/* Glassmorphism utilities */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Performance optimizations for animations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.contain-layout {
+  contain: layout style paint;
+}
+
+/* Radix UI performance optimizations - reduce forced reflows */
+[data-radix-popper-content-wrapper],
+[data-radix-menu-content],
+[data-radix-dropdown-menu-content],
+[data-radix-select-content],
+[data-radix-tooltip-content],
+[data-radix-popover-content],
+[data-radix-dialog-content],
+[data-radix-alert-dialog-content] {
+  contain: layout style;
+}
+
+/* Optimize scroll areas */
+[data-radix-scroll-area-viewport] {
+  contain: strict;
+}
+
+/* Content visibility for off-screen performance */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+/* Hide main header on specific pages */
+body.hide-main-header header:not([data-admin-header]),
+body.hide-main-header nav.fixed:not([data-admin-nav]) {
+  display: none !important;
+}
+
+/* CSS animations for mesh gradient - runs on compositor thread for better TBT */
+@keyframes mesh-gradient-1 {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.15) rotate(8deg); }
+}
+
+@keyframes mesh-gradient-2 {
+  0%, 100% { transform: scale(1.1) rotate(0deg); }
+  50% { transform: scale(1) rotate(-8deg); }
+}
+
+@keyframes mesh-gradient-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(80px, -40px) scale(1.15); }
+}
+
+.animate-mesh-gradient-1 {
+  animation: mesh-gradient-1 25s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.animate-mesh-gradient-2 {
+  animation: mesh-gradient-2 20s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.animate-mesh-gradient-3 {
+  animation: mesh-gradient-3 18s ease-in-out infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Hero animations - CSS only for better performance */
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-slide-in-left {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hero-slide-in-right {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes gradient-text {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes underline-expand {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes spotlight-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes discount-pulse {
+  0%, 100% { 
+    background-position: 0% 50%; 
+    transform: scale(1);
+  }
+  50% { 
+    background-position: 100% 50%; 
+    transform: scale(1.05);
+  }
+}
+
+@keyframes floating-particle {
+  0%, 100% { 
+    transform: translateY(0) scale(0); 
+    opacity: 0;
+  }
+  50% { 
+    transform: translateY(-100px) scale(1.5); 
+    opacity: 1;
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% { 
+    transform: translateY(0); 
+    opacity: 0;
+  }
+  50% { 
+    transform: translateY(-30px); 
+    opacity: 1;
+  }
+}
+
+/* Header animations */
+@keyframes header-fade-in {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes header-glow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes header-bot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes wallet-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes referral-pulse {
+  0%, 70%, 100% { transform: scale(1); }
+  85% { transform: scale(1.05); }
+}
+
+/* Animation classes */
+.animate-hero-fade-in {
+  animation: hero-fade-in 0.8s ease-out forwards;
+}
+
+.animate-hero-fade-in-delay-1 {
+  opacity: 0;
+  animation: hero-fade-in 0.6s ease-out 0.2s forwards;
+}
+
+.animate-hero-fade-in-delay-2 {
+  opacity: 0;
+  animation: hero-fade-in 0.6s ease-out 0.4s forwards;
+}
+
+.animate-hero-fade-in-delay-3 {
+  opacity: 0;
+  animation: hero-fade-in 0.8s ease-out 0.6s forwards;
+}
+
+.animate-hero-slide-in-left {
+  animation: hero-slide-in-left 0.8s ease-out forwards;
+}
+
+.animate-hero-slide-in-right {
+  animation: hero-slide-in-right 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.animate-gradient-text {
+  background-size: 200% auto;
+  animation: gradient-text 5s linear infinite;
+}
+
+.animate-underline-expand {
+  animation: underline-expand 0.8s ease-out 0.5s forwards;
+  width: 0;
+}
+
+.animate-spotlight-pulse {
+  animation: spotlight-pulse 5s ease-in-out infinite;
+}
+
+.animate-discount-pulse {
+  background-size: 200% auto;
+  animation: discount-pulse 3s ease-in-out infinite;
+}
+
+.animate-floating-particle {
+  animation: floating-particle 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-particle-float {
+  animation: particle-float 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-header-fade-in {
+  animation: header-fade-in 0.5s ease-out forwards;
+}
+
+.animate-header-glow {
+  animation: header-glow 2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-header-bot-pulse {
+  animation: header-bot-pulse 2s ease-in-out infinite;
+}
+
+.animate-wallet-wiggle {
+  animation: wallet-wiggle 2s ease-in-out infinite;
+}
+
+.animate-referral-pulse {
+  animation: referral-pulse 5s ease-in-out infinite;
+}
+
+/* Hover utilities - CSS transitions instead of framer-motion */
+.hover-scale-button {
+  transition: transform 0.15s ease-out;
+}
+
+.hover-scale-button:hover {
+  transform: scale(1.05);
+}
+
+.hover-scale-button:active {
+  transform: scale(0.95);
+}
+
+.hover-feature-card {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.hover-feature-card:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Mobile navigation menu - CSS scroll hide */
+.mobile-nav-menu {
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+@supports (animation-timeline: scroll()) {
+  .mobile-nav-menu {
+    animation: mobile-nav-hide linear;
+    animation-timeline: scroll();
+    animation-range: 0px 50px;
+  }
+}
+
+@keyframes mobile-nav-hide {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+  }
+}
+
+}
